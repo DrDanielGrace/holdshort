@@ -345,8 +345,8 @@ details summary { cursor: pointer; font-weight: 650; color: var(--accent); min-h
 .footer { border-top: 1px solid var(--border); margin-top: 8px; padding: 18px 0 28px; color: var(--muted); font-size: 0.85rem; display: grid; gap: 4px; }
 .footer .mono { color: var(--text-2); }
 .footer a { color: var(--accent); text-underline-offset: 3px; }
-.jurisdictionBar { border: 1px solid color-mix(in srgb, var(--gold) 38%, var(--border)); background: color-mix(in srgb, var(--gold-soft) 65%, var(--surface)); color: var(--text); border-radius: 10px; padding: 7px 12px; margin: 0 0 10px; font-size: 0.78rem; font-family: var(--font-mono); letter-spacing: 0.02em; text-align: center; }
-.jurisdictionBar strong { color: var(--gold); letter-spacing: 0.05em; }
+.jurisdictionBar { border: 1px solid color-mix(in srgb, var(--warn) 38%, var(--border)); background: var(--warn-soft); color: var(--text); border-radius: 10px; padding: 8px 12px; margin: 0 0 10px; font-size: 0.78rem; font-family: var(--font-mono); letter-spacing: 0.02em; text-align: center; }
+.jurisdictionBar strong { color: var(--warn); font-weight: 700; letter-spacing: 0.05em; }
 .attestCheck { display: flex; align-items: flex-start; gap: 9px; margin: 10px 0 12px; font-size: 0.82rem; color: var(--text-2); cursor: pointer; line-height: 1.38; }
 .attestCheck input { margin-top: 2px; width: 16px; height: 16px; accent-color: var(--accent-solid); flex: none; cursor: pointer; }
 
@@ -459,7 +459,7 @@ details summary { cursor: pointer; font-weight: 650; color: var(--accent); min-h
 .tradeDialog::backdrop { background: rgba(7, 11, 20, 0.72); backdrop-filter: blur(4px); }
 .tradeDialogCard { background: var(--surface); border: 1px solid var(--border-strong); border-radius: 18px; box-shadow: 0 24px 64px rgba(0, 0, 0, 0.45); display: grid; max-height: min(86dvh, 640px); overflow: hidden; }
 .tradeDialogHead { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; padding: 16px 18px 12px; border-bottom: 1px solid var(--border); }
-.tradeDialogBadge { display: inline-block; font-family: var(--font-mono); font-size: .68rem; text-transform: uppercase; letter-spacing: .08em; color: var(--gold); font-weight: 700; margin-bottom: 4px; }
+.tradeDialogBadge { display: inline-block; font-family: var(--font-mono); font-size: .68rem; text-transform: uppercase; letter-spacing: .08em; color: var(--warn); font-weight: 700; margin-bottom: 4px; }
 .tradeDialogHead h2 { margin: 0; font-size: 1.15rem; }
 .tradeDialogBody { padding: 14px 18px; overflow-y: auto; display: grid; gap: 10px; }
 .tradeDialogFoot { padding: 12px 18px 16px; border-top: 1px solid var(--border); background: var(--surface); display: flex; gap: 8px; flex-wrap: wrap; }

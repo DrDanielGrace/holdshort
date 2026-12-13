@@ -269,7 +269,7 @@ export default function App() {
         </div>
       </header>
       <div className="jurisdictionBar" role="note">
-        <strong>NOT OFFERED TO US PERSONS</strong> · Research &amp; simulation only — no real-money trading.
+        <strong>NOT OFFERED TO US PERSONS</strong> · Currently on Base Sepolia testnet.
       </div>
       {!online ? <div className="offlineBanner" role="status">You appear offline. Cached text remains visible; live market, weather and practice checks need reconnection.</div> : null}
       {tab === "desk" ? <Desk goPractice={() => setTab("practice")} wallet={account.wallet} /> : tab === "practice" ? <MarketPractice account={account} goActivity={() => setTab("activity")} /> : <Activity />}
