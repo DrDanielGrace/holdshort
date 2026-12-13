@@ -258,7 +258,7 @@ export default function App() {
         </nav>
         <div className="statusPills" aria-label="product mode">
           <span className="pill networkPill" title="Base Mainnet market reads; Base Sepolia test settlement only"><span className="dot cobalt" />8453 read · 84532 test</span>
-          <button className="themeToggle" aria-label={`Theme preference: ${theme}. Activate to change theme.`} title={`Theme: ${theme}`} onClick={() => setTheme(theme === "dark" ? "light" : theme === "light" ? "system" : "dark")}>
+          <button className="themeToggle" aria-label={`Theme preference: ${theme}. Activate to change theme.`} title={`Theme: ${theme}`} onClick={() => setTheme(theme === "light" ? "dark" : theme === "dark" ? "system" : "light")}>
             {theme === "light" ? <IconSun /> : theme === "system" ? <IconSystem /> : <IconMoon />}<span>{theme === "system" ? "System" : theme === "light" ? "Light" : "Dark"}</span>
           </button>
           <button className="walletCta" disabled={account.connecting} onClick={() => {
