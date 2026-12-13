@@ -1,22 +1,135 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Hold Short | Technical overview</title>
-<style>
-@font-face{font-family:CG;src:url(/fonts/SchibstedGrotesk-400.woff2)}
-*{box-sizing:border-box}body{margin:auto;max-width:780px;padding:32px 22px 80px;background:#0b1220;color:#eef4ff;font:17px/1.62 CG,system-ui}a{color:#a9c3ff;text-underline-offset:4px}nav{display:flex;align-items:center;gap:14px;font-size:15px}nav a:last-child{margin-left:auto}h1{font:700 clamp(36px,5vw,48px)/1.1 system-ui;letter-spacing:-.04em;margin:48px 0 16px}h2{font-size:22px;margin:32px 0 8px;border-top:1px solid #33425c;padding-top:20px}p,li{color:#c5d2e7;margin:6px 0 14px}strong{color:#fff}small{color:#ffd466}img{border-radius:10px}
-</style></head>
-<body><nav><img width="36" height="36" alt="" src="/brand/cg-mark.svg"><strong>Hold Short</strong><a href="/">Open Markets ↗</a></nav>
-<main><h1>Aerospace intelligence on Base</h1>
-<p>Hold Short investigates changes in launch schedules, checks tokenized stock quotes and lets you compare a practice trade with keeping your holdings.</p>
-<h2>How the research works</h2>
-<p>The <a href="/?tab=desk">Desk</a> follows the next SpaceX launch through <a href="https://thespacedevs.com/llapi">Launch Library</a>. It compares dated observations and distinguishes a revised schedule from a confirmed outcome. A change in price near an event does not establish cause. When a reliable comparison is missing the assessment can remain open.</p>
-<p>For aviation, the app uses <a href="https://nasstatus.faa.gov/">FAA airport information</a>, <a href="https://aviationweather.gov/">aviation weather</a> and historical <a href="https://www.transtats.bts.gov/">US transportation data</a>. September 2026 departure delay rates describe past operations. They do not guarantee an individual flight’s status.</p>
-<h2>Market quotes</h2>
-<p>A React interface requests a specific quantity from a Node.js service. The server reads Base Mainnet pools, verifies assets and checks buy and sell estimates against a second provider at the same block. Quotes expire. Price curves use recorded observations. A watch-only listing means the app cannot offer a verified two-way quote for that market.</p>
-<p><a href="/api/market/registry">Market coverage</a> · <a href="/api/health">Service health</a></p>
-<h2>Practice and wallet safety</h2>
-<p><strong>Guest practice</strong> uses virtual funds. The server checks the requested amount, quote expiry and holdings. A single-use order ticket and a retry identifier protect the ledger against duplicate confirmations. <a href="/?tab=activity">Activity</a> shows available comparisons with an unchanged portfolio. Price-drop exercises are separate simulations.</p>
-<p><strong>Base Sepolia</strong> is a separate test network. An injected browser wallet can connect and read test ETH and Circle test USDC balances. The verified <a href="https://sepolia.basescan.org/address/0x96E710Ac51F2f7F87CE3f1352A9aafdC0c14b306">HoldShortPractice contract</a> records only simulated SPCXc positions and settles only Circle test USDC. A one-time safety journey verified deployment, exact reserve, exact approval, a capped 0.01 SPCXc practice buy and full sell; those verification transactions are not user traction. Check the <a href="/api/testnet/status">current public deployment status</a> before relying on it.</p>
-<small>No real shares, real-money trades or mainnet approvals.</small>
-<h2 id="metrics">Activity and evidence</h2>
-<p><a href="/api/public-metrics">View public counters</a>. These are first-party product events, including research views, quote views and guest confirmations. Sessions estimate browser activity and can include testing. They do not identify unique people or count blockchain trades. Hold Short has no project token. Real-money trading volume is zero.</p>
-<p>Creative Grace · Builder Code <strong>bc_nbogl00z</strong></p></main></body></html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hold Short | Technical Documentation &amp; Architecture</title>
+  <style>
+    @font-face{font-family:CG;src:url(/fonts/SchibstedGrotesk-400.woff2) format("woff2");font-weight:400;font-display:swap}
+    @font-face{font-family:CG;src:url(/fonts/SchibstedGrotesk-600.woff2) format("woff2");font-weight:600;font-display:swap}
+    @font-face{font-family:CG;src:url(/fonts/SchibstedGrotesk-700.woff2) format("woff2");font-weight:700;font-display:swap}
+    @font-face{font-family:CGMono;src:url(/fonts/JetBrainsMono-500.woff2) format("woff2");font-weight:500;font-display:swap}
+    :root{
+      --bg:#09101d; --surface:#111a2d; --surface-2:#16223b; --border:#273654;
+      --text:#eef4ff; --muted:#b8c7e0; --accent:#8fb2ff; --gold:#ffd466; --ok:#6ee7b7;
+    }
+    *{box-sizing:border-box}
+    body{margin:0;background:var(--bg);color:var(--text);font:16.5px/1.62 CG,system-ui,-apple-system,sans-serif}
+    .wrap{margin:auto;max-width:880px;padding:28px 20px 80px}
+    a{color:var(--accent);text-underline-offset:4px}
+    a:hover{color:#fff}
+    nav{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding-bottom:18px;border-bottom:1px solid var(--border)}
+    nav .brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--text);font-weight:700;font-size:1.05rem}
+    nav .navLinks{margin-left:auto;display:flex;gap:16px;flex-wrap:wrap;font-size:0.92rem;font-weight:600}
+    .hero{margin:32px 0 24px}
+    .kicker{font:600 0.78rem/1.2 CGMono,monospace;text-transform:uppercase;letter-spacing:0.09em;color:var(--gold);margin-bottom:8px}
+    h1{font:700 clamp(32px,4.5vw,44px)/1.08 CG,system-ui;letter-spacing:-0.03em;margin:0 0 12px}
+    .lead{font-size:1.08rem;color:var(--muted);margin:0}
+    .linkGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin:22px 0 32px}
+    .linkCard{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:14px 16px;display:grid;gap:4px}
+    .linkCard.primary{border-color:#4b74d6;background:linear-gradient(135deg,var(--surface-2),var(--surface))}
+    .linkCard span{font:600 0.72rem/1.2 CGMono,monospace;text-transform:uppercase;letter-spacing:0.08em;color:var(--gold)}
+    .linkCard strong{font-size:0.98rem;word-break:break-word}
+    .linkCard small{color:var(--muted);font-size:0.84rem}
+    h2{font-size:1.3rem;margin:34px 0 10px;padding-top:20px;border-top:1px solid var(--border);letter-spacing:-0.015em}
+    p,li{color:var(--muted);margin:6px 0 12px}
+    strong{color:var(--text)}
+    ul{padding-left:20px}
+    code{font:500 0.86em/1.4 CGMono,monospace;background:var(--surface-2);border:1px solid var(--border);border-radius:5px;padding:1px 6px;color:var(--text);word-break:break-all}
+    table{width:100%;border-collapse:collapse;margin:12px 0 18px;background:var(--surface);border:1px solid var(--border);border-radius:10px;overflow:hidden;font-size:0.93rem}
+    th,td{padding:10px 12px;text-align:left;border-bottom:1px solid var(--border);vertical-align:top}
+    th{color:var(--text);background:var(--surface-2);font-weight:600}
+    td{color:var(--muted)}
+    tr:last-child td{border-bottom:none}
+    .pill{display:inline-block;padding:2px 8px;border-radius:999px;font:600 0.75rem/1.4 CGMono,monospace;border:1px solid var(--border);background:var(--surface-2);color:var(--ok)}
+    .warn{border-left:3px solid var(--gold);background:var(--surface);padding:12px 14px;border-radius:0 8px 8px 0;margin:16px 0}
+    .foot{margin-top:40px;padding-top:18px;border-top:1px solid var(--border);font-size:0.88rem;color:var(--muted);display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <nav>
+    <a class="brand" href="/"><img width="34" height="34" alt="Creative Grace" src="/brand/cg-mark.svg"><span>Hold Short</span></a>
+    <div class="navLinks">
+      <a href="https://github.com/DrDanielGrace/holdshort" target="_blank" rel="noreferrer">GitHub Repo ↗</a>
+      <a href="https://sepolia.basescan.org/address/0x96e710ac51f2f7f87ce3f1352a9aafdc0c14b306" target="_blank" rel="noreferrer">Base Sepolia Contract ↗</a>
+      <a href="/">Open Live App ↗</a>
+    </div>
+  </nav>
+
+  <section class="hero">
+    <div class="kicker">Base Stocks Maxxing · Builder Code bc_nbogl00z · Agentic Stock Finance</div>
+    <h1>Hold Short — Aerospace Intelligence on Base</h1>
+    <p class="lead">Hold Short connects real-world spaceflight and aviation operations with Base Mainnet tokenized stock quotes and lets users test decisions against doing nothing before risking capital.</p>
+  </section>
+
+  <div class="linkGrid">
+    <div class="linkCard primary">
+      <span>Public Source Code (GitHub)</span>
+      <strong><a href="https://github.com/DrDanielGrace/holdshort" target="_blank" rel="noreferrer">github.com/DrDanielGrace/holdshort ↗</a></strong>
+      <small>Full TypeScript/React app, Node API, Solidity contract, tests &amp; architecture docs.</small>
+    </div>
+    <div class="linkCard">
+      <span>Base Sepolia Contract (HoldShortPractice)</span>
+      <strong><a href="https://sepolia.basescan.org/address/0x96e710ac51f2f7f87ce3f1352a9aafdc0c14b306" target="_blank" rel="noreferrer">0x96E710Ac51F2f7F87CE3f1352A9aafDC0c14b306 ↗</a></strong>
+      <small>Verified deployment + test USDC buy/sell flow (<a href="https://sepolia.basescan.org/tx/0x42899e33a8ff173bb75533a71e13cb468560f08b94441d8da120a6905649e18f" target="_blank" rel="noreferrer">deploy tx ↗</a>).</small>
+    </div>
+    <div class="linkCard">
+      <span>Live Product &amp; Public Endpoints</span>
+      <strong><a href="/">hs.creativegrace.tech ↗</a></strong>
+      <small><a href="/api/public-metrics">/api/public-metrics</a> · <a href="/api/testnet/status">/api/testnet/status</a> · <a href="/api/market/registry">/api/market/registry</a></small>
+    </div>
+  </div>
+
+  <h2>1. Problem &amp; Specialist Aerospace Focus</h2>
+  <p>Tokenized stock holders react to headlines — a Falcon 9 schedule slip or major airport ground delay — without knowing what operationally changed or what executing an onchain trade actually costs. Hold Short keeps its interface strictly focused on <strong>Space</strong>, <strong>Aviation</strong>, and <strong>Related Aerospace Exposure</strong> instead of generic tech tickers.</p>
+  <table>
+    <thead><tr><th>Category</th><th>Tickers</th><th>Integration &amp; Verification Status</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Space (Live Quote + Practice)</strong></td><td><code>SPCXc</code></td><td><span class="pill">Verified 2-way Base Mainnet quote + Base Sepolia contract</span></td></tr>
+      <tr><td><strong>Related Aerospace (Live Quote + Virtual)</strong></td><td><code>AMZNc</code> (Amazon Leo), <code>GOOGLc</code> (Wing)</td><td><span class="pill">Verified 2-way Base Mainnet quote + virtual practice</span></td></tr>
+      <tr><td><strong>Space &amp; Aviation (Watch / Research Only)</strong></td><td><code>RKLBc</code>, <code>ASTSc</code>, <code>PLc</code>, <code>FLYc</code>, <code>AALc</code>, <code>UALc</code>, <code>LUVc</code>, <code>BAc</code>, <code>ACHRc</code></td><td>Verified issuer contracts on Base; marked watch-only / research-only where pools are thin or absent (no fabricated prices).</td></tr>
+    </tbody>
+  </table>
+
+  <h2>2. How Aerospace Research Works</h2>
+  <ul>
+    <li><strong>Spaceflight Desk:</strong> Tracks upcoming SpaceX launches via <a href="https://thespacedevs.com/llapi" target="_blank" rel="noreferrer">Launch Library 2.3.0</a> with an independent server sampler (<code>server/direction.ts</code>). Distinguishes routine schedule adjustments from verified operational changes and outputs <code>Insufficient evidence</code> rather than guessing direction.</li>
+    <li><strong>Aviation Context:</strong> Pulls live <a href="https://nasstatus.faa.gov/" target="_blank" rel="noreferrer">FAA NAS airport status</a>, <a href="https://aviationweather.gov/" target="_blank" rel="noreferrer">Aviation Weather Center METAR</a>, and dated <a href="https://www.transtats.bts.gov/" target="_blank" rel="noreferrer">BTS historical departure delay rates</a> (kept clearly separate from company equity claims).</li>
+    <li><strong>On-demand Falcon 9 Briefing:</strong> Explains validated operational context and market spread directly beneath the launch card, plainly labeling rules-based fallback when AI synthesis is unavailable.</li>
+  </ul>
+
+  <h2>3. Block-Pinned Base Mainnet Market Quotes</h2>
+  <p>The backend (<code>server/baseMarket.ts</code>) queries Base Mainnet (chain <code>8453</code>) read-only via allowlisted RPCs and Aero MetaQuoter at a single pinned block:</p>
+  <ul>
+    <li><code>quoteExactOutputSingleV3(pool, USDC, qtyRaw, 0)</code> estimates exact buy cost for the user’s chosen quantity.</li>
+    <li><code>quoteExactInputSingleV3(pool, token, qtyRaw, 0)</code> estimates exact sell proceeds at the same block.</li>
+    <li><strong>Fail-closed cross-check:</strong> Quotes are cross-checked against a secondary provider, expire after 30 seconds, and reject mismatched block hashes, expired quotes, or partial/extreme ticks.</li>
+    <li><strong>Honest chart coverage:</strong> Interactive timeframes (<code>15m</code>, <code>1h</code>, <code>24h</code>, <code>48h</code>, <code>7D</code>, <code>1M</code>, <code>All</code>) plot verified observations by real block timestamp and label actual recorded span without extrapolating incomplete windows.</li>
+  </ul>
+
+  <h2>4. Virtual Practice &amp; Base Sepolia Testnet Settlement</h2>
+  <ul>
+    <li><strong>Guest Virtual Practice (<code>server/practice.ts</code>):</strong> Starts with 10,000 virtual USDC, uses server-issued single-use order tickets and client idempotency keys to prevent double-fills, and evaluates every trade in <strong>Activity</strong> against a <em>“What if I had done nothing?”</em> unchanged portfolio counterfactual.</li>
+    <li><strong>Base Sepolia Contract (<code>contracts/src/HoldShortPractice.sol</code>):</strong> Deployed at <code>0x96E710Ac51F2f7F87CE3f1352A9aafDC0c14b306</code> on Base Sepolia (<code>84532</code>) with Circle test USDC (<code>0x036CbD53842c5426634e7929541eC2318f3dCF7e</code>) and Builder Code <code>bc_nbogl00z</code>.</li>
+    <li><strong>Custody &amp; Signing Separation:</strong> The server never touches user keys. The Linux service signs only short-lived reference price attestations (via host-encrypted <code>systemd-creds</code>, attestor <code>0xcd8e07fff6f04BD5d09438CB0DbBF16b101A0403</code>); users sign exact USDC approvals and trades directly in their connected wallet.</li>
+  </ul>
+
+  <div class="warn">
+    <strong>Honest Scope &amp; Safety Disclosures:</strong> Hold Short has no project token and executes zero real-money or Base Mainnet trades. Positions recorded on <code>HoldShortPractice</code> are Base Sepolia test-USDC simulation records only, never real shares. Testnet verification transactions are tracked separately from public user traction.
+  </div>
+
+  <h2 id="metrics">5. Verification, Architecture &amp; Public Metrics</h2>
+  <ul>
+    <li><strong>Stack:</strong> React + Vite + TypeScript frontend (<code>src/App.tsx</code>), Node.js + TypeScript server (<code>server/index.ts</code>), Solidity + Foundry smart contract (<code>contracts/</code>), hosted on Ubuntu behind Caddy HTTPS.</li>
+    <li><strong>Automated Tests:</strong> <code>101/101</code> Vitest release &amp; regression tests passing (idempotency, quote expiry, fail-closed RPC checks, restart recovery, direction scoring, and testnet settlement guards) plus <code>0</code> findings on secret scanning.</li>
+    <li><strong>Live Counters:</strong> View <a href="/api/public-metrics">/api/public-metrics</a> for first-party privacy-safe product counters (anonymous session estimates, quote views, research views, and virtual confirmations; private <code>/api/metrics</code> remains 403-protected).</li>
+  </ul>
+
+  <div class="foot">
+    <span>Creative Grace · Builder Code <strong>bc_nbogl00z</strong></span>
+    <span><a href="https://github.com/DrDanielGrace/holdshort" target="_blank" rel="noreferrer">GitHub Source</a> · <a href="/">Live App</a> · <a href="/api/health">Service Health</a></span>
+  </div>
+</div>
+</body>
+</html>

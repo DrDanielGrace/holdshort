@@ -272,7 +272,12 @@ export default function App() {
       </nav>
       <footer className="footer">
         <div>Real observations and read-only Base estimates. Practice uses virtual money or separately approved Base Sepolia test USDC only. No real-money order, token creation or mainnet write.</div>
-        <div className="mono">Base Mainnet 8453 read-only · EAS timestamp simulation only · research is not financial advice</div>
+        <div className="mono">
+          Base Mainnet 8453 read-only · EAS timestamp simulation only · research is not financial advice ·{" "}
+          <a href="https://github.com/DrDanielGrace/holdshort" target="_blank" rel="noreferrer">GitHub</a> ·{" "}
+          <a href="/docs" target="_blank" rel="noreferrer">Technical Docs</a> ·{" "}
+          <a href="https://sepolia.basescan.org/address/0x96e710ac51f2f7f87ce3f1352a9aafdc0c14b306" target="_blank" rel="noreferrer">Base Sepolia Contract</a>
+        </div>
       </footer>
     </div>
   );
