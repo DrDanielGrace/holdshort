@@ -1,0 +1,48 @@
+node_modules/
+dist/
+dist-server/
+contracts/out/
+contracts/cache/
+contracts/broadcast/
+.env.local
+.env
+data/store.json
+data/store.json.tmp
+data/.demo-binding.json
+*.log
+.DS_Store
+data/local-store.json
+data/predictions-local.json
+
+# Local mutable user/practice state and verification scratch data
+data/practice-v1.json
+data/direction-v1.json
+data/spacex-launch-watch.json
+data/demo-report.json
+.verify-data/
+.bench-data/
+.quoteperf-data/
+
+# Deployment/preflight artifacts may bind approval-sensitive local state; publish only deliberate sanitised exports
+deployments/
+
+# Temporary browser verification scripts & local path audits
+scripts/.tmp*
+.browser-check.tmp.mjs
+scripts/public-browser-audit.mjs
+scripts/public-wallet-provider-test.mjs
+
+# Keep only required non-secret BTS reference data; ignore all mutable/user data files
+data/*
+!data/bts-summary.json
+
+# Exclude raw verification evidence, screenshots, stale worker prompts, and retired dev experiments
+evidence/
+docs/evidence/
+docs/screenshots/
+BUILD-BRIEF.md
+DEVIN-SWE-2.1-HANDOFF.md
+WORKER-PROMPT.md
+dev-legacy/
+dev-scripts/
+dev-tests/

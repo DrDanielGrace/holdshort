@@ -1,0 +1,124 @@
+{
+  "sourceUrl": "https://www.transtats.bts.gov/PREZIP/On_Time_Marketing_Carrier_On_Time_Performance_Beginning_January_2018_2026_9.zip",
+  "archiveSha256": "50c9121a8334e4bd83d8470418fc9c0f621471ff15385d3e86e028a00eae3d2f",
+  "archiveSha256MatchesAuditedRelease": true,
+  "totalRecords": 630177,
+  "distinctDates": 30,
+  "dateRange": [
+    "2026-09-01",
+    "2026-09-30"
+  ],
+  "model": {
+    "target": "P(CRSDepTime-scheduled departure >=15 min late | operated)",
+    "trainWindow": "2026-09-01..2026-09-20",
+    "testWindow": "2026-09-21..2026-09-30",
+    "bucketRule": "int(HHMM)//400 scheduled local 4-hour buckets; bucket mean if trainN>=30 else group mean",
+    "limitations": "Single month feasibility check. Historical September 2026 rates only; not a validated December forecast, not a current disruption rate, not revenue or stock impact. Cancellation history is reported separately and is not part of the probability."
+  },
+  "groups": {
+    "AA/DFW": {
+      "network": "AA",
+      "origin": "DFW",
+      "networkScheduleRows": 167474,
+      "originRows": 23048,
+      "originShare": 0.1376213621218816,
+      "cancelled": 97,
+      "operated": 22951,
+      "depDel15Operated": 6588,
+      "trainN": 15288,
+      "testN": 7663,
+      "trainBaseRate": 0.2963762428048142,
+      "brierBaseline": 0.19715743884171766,
+      "brierTimeModel": 0.1891329974381336,
+      "buckets": [
+        {
+          "bucket": 1,
+          "label": "04:00-08:00",
+          "trainN": 1178,
+          "trainRate": 0.12818336162988114,
+          "used": true
+        },
+        {
+          "bucket": 2,
+          "label": "08:00-12:00",
+          "trainN": 4267,
+          "trainRate": 0.20482774783220062,
+          "used": true
+        },
+        {
+          "bucket": 3,
+          "label": "12:00-16:00",
+          "trainN": 3774,
+          "trainRate": 0.29915209326974035,
+          "used": true
+        },
+        {
+          "bucket": 4,
+          "label": "16:00-20:00",
+          "trainN": 3762,
+          "trainRate": 0.4144072301967039,
+          "used": true
+        },
+        {
+          "bucket": 5,
+          "label": "20:00-00:00",
+          "trainN": 2307,
+          "trainRate": 0.35457303857824013,
+          "used": true
+        }
+      ]
+    },
+    "WN/DAL": {
+      "network": "WN",
+      "origin": "DAL",
+      "networkScheduleRows": 110610,
+      "originRows": 5282,
+      "originShare": 0.047753367688274116,
+      "cancelled": 11,
+      "operated": 5271,
+      "depDel15Operated": 1943,
+      "trainN": 3496,
+      "testN": 1775,
+      "trainBaseRate": 0.36384439359267734,
+      "brierBaseline": 0.2353240519311422,
+      "brierTimeModel": 0.18907792507294893,
+      "buckets": [
+        {
+          "bucket": 1,
+          "label": "04:00-08:00",
+          "trainN": 444,
+          "trainRate": 0.04279279279279279,
+          "used": true
+        },
+        {
+          "bucket": 2,
+          "label": "08:00-12:00",
+          "trainN": 978,
+          "trainRate": 0.18916155419222905,
+          "used": true
+        },
+        {
+          "bucket": 3,
+          "label": "12:00-16:00",
+          "trainN": 884,
+          "trainRate": 0.38235294117647056,
+          "used": true
+        },
+        {
+          "bucket": 4,
+          "label": "16:00-20:00",
+          "trainN": 870,
+          "trainRate": 0.5770114942528736,
+          "used": true
+        },
+        {
+          "bucket": 5,
+          "label": "20:00-00:00",
+          "trainN": 320,
+          "trainRate": 0.7125,
+          "used": true
+        }
+      ]
+    }
+  }
+}

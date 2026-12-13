@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Hold Short | Technical overview</title>
+<style>
+@font-face{font-family:CG;src:url(/fonts/SchibstedGrotesk-400.woff2)}
+*{box-sizing:border-box}body{margin:auto;max-width:780px;padding:32px 22px 80px;background:#0b1220;color:#eef4ff;font:17px/1.62 CG,system-ui}a{color:#a9c3ff;text-underline-offset:4px}nav{display:flex;align-items:center;gap:14px;font-size:15px}nav a:last-child{margin-left:auto}h1{font:700 clamp(36px,5vw,48px)/1.1 system-ui;letter-spacing:-.04em;margin:48px 0 16px}h2{font-size:22px;margin:32px 0 8px;border-top:1px solid #33425c;padding-top:20px}p,li{color:#c5d2e7;margin:6px 0 14px}strong{color:#fff}small{color:#ffd466}img{border-radius:10px}
+</style></head>
+<body><nav><img width="36" height="36" alt="" src="/brand/cg-mark.svg"><strong>Hold Short</strong><a href="/">Open Markets ↗</a></nav>
+<main><h1>Aerospace intelligence on Base</h1>
+<p>Hold Short investigates changes in launch schedules, checks tokenized stock quotes and lets you compare a practice trade with keeping your holdings.</p>
+<h2>How the research works</h2>
+<p>The <a href="/?tab=desk">Desk</a> follows the next SpaceX launch through <a href="https://thespacedevs.com/llapi">Launch Library</a>. It compares dated observations and distinguishes a revised schedule from a confirmed outcome. A change in price near an event does not establish cause. When a reliable comparison is missing the assessment can remain open.</p>
+<p>For aviation, the app uses <a href="https://nasstatus.faa.gov/">FAA airport information</a>, <a href="https://aviationweather.gov/">aviation weather</a> and historical <a href="https://www.transtats.bts.gov/">US transportation data</a>. September 2026 departure delay rates describe past operations. They do not guarantee an individual flight’s status.</p>
+<h2>Market quotes</h2>
+<p>A React interface requests a specific quantity from a Node.js service. The server reads Base Mainnet pools, verifies assets and checks buy and sell estimates against a second provider at the same block. Quotes expire. Price curves use recorded observations. A watch-only listing means the app cannot offer a verified two-way quote for that market.</p>
+<p><a href="/api/market/registry">Market coverage</a> · <a href="/api/health">Service health</a></p>
+<h2>Practice and wallet safety</h2>
+<p><strong>Guest practice</strong> uses virtual funds. The server checks the requested amount, quote expiry and holdings. A single-use order ticket and a retry identifier protect the ledger against duplicate confirmations. <a href="/?tab=activity">Activity</a> shows available comparisons with an unchanged portfolio. Price-drop exercises are separate simulations.</p>
+<p><strong>Base Sepolia</strong> is a separate test network. An injected browser wallet can connect and read test ETH and Circle test USDC balances. The verified <a href="https://sepolia.basescan.org/address/0x96E710Ac51F2f7F87CE3f1352A9aafdC0c14b306">HoldShortPractice contract</a> records only simulated SPCXc positions and settles only Circle test USDC. A one-time safety journey verified deployment, exact reserve, exact approval, a capped 0.01 SPCXc practice buy and full sell; those verification transactions are not user traction. Check the <a href="/api/testnet/status">current public deployment status</a> before relying on it.</p>
+<small>No real shares, real-money trades or mainnet approvals.</small>
+<h2 id="metrics">Activity and evidence</h2>
+<p><a href="/api/public-metrics">View public counters</a>. These are first-party product events, including research views, quote views and guest confirmations. Sessions estimate browser activity and can include testing. They do not identify unique people or count blockchain trades. Hold Short has no project token. Real-money trading volume is zero.</p>
+<p>Creative Grace · Builder Code <strong>bc_nbogl00z</strong></p></main></body></html>

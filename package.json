@@ -1,0 +1,44 @@
+{
+  "name": "holdshort",
+  "version": "0.1.0",
+  "description": "Hold Short Aerospace Intelligence — aerospace research, read-only Base market quotes and virtual practice trading.",
+  "type": "module",
+  "license": "MIT",
+  "private": true,
+  "scripts": {
+    "dev": "vite",
+    "dev:server": "tsx watch server/index.ts",
+    "start:dev": "tsx server/index.ts",
+    "build": "tsc -p tsconfig.json --noEmit && vite build && tsc -p tsconfig.server.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit && tsc -p tsconfig.server.json --noEmit",
+    "test": "vitest run",
+    "import:bts": "python3 scripts/import_bts.py",
+    "benchmark": "node scripts/benchmark.mjs",
+    "secret-scan": "node scripts/secret-scan.mjs",
+    "smoke": "node scripts/smoke.mjs",
+    "start": "tsx server/index.ts",
+    "visual-check": "node scripts/visual-check.mjs after",
+    "browser-performance": "node scripts/browser-performance.mjs",
+    "browser-journey": "node scripts/browser-journey.mjs",
+    "integrations:check": "node scripts/integrations-check.mjs",
+    "browser-idempotency": "node scripts/browser-idempotency.mjs"
+  },
+  "dependencies": {
+    "mongodb": "7.10.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "viem": "2.58.13"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "@vitejs/plugin-react": "^4.3.4",
+    "ox": "1.10.4",
+    "playwright-core": "^1.66.0",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.2",
+    "vite": "^6.0.7",
+    "vitest": "4.1.12"
+  }
+}

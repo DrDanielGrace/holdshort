@@ -1,0 +1,72 @@
+{
+  "record": {
+    "block": 69529867,
+    "utc": "2026-12-12T17:25:49.000Z",
+    "transactionHash": "0xeb474bea06163f230bbcac6557d78d26c19a1f80b1ab9592fe33ecf9d47bb341",
+    "logIndex": 2,
+    "spcxcIn": "0.84383205",
+    "usdcOut": "121.969542",
+    "status": "success",
+    "description": "Independent historical pool leg, not Hold Short activity"
+  },
+  "chain": 8453,
+  "block": 69529884,
+  "hash": "0x4c8e68767597f0925bea1207b10c636e330991a320fe98c5b7b8d933eea056be",
+  "utc": "2026-12-12T17:25:52.000Z",
+  "factory": "0x9CB220581b91b0C83223012FE69688b92aD07a76",
+  "canonical": "0x880dB7Dda4407D99508574E680d067D1164B3cFE",
+  "registered": true,
+  "pool": "0x880dB7Dda4407D99508574E680d067D1164B3cFE",
+  "token0": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+  "token1": "0xb2000000000000000000007b9fcbd005511aCBd5",
+  "spacing": 10,
+  "symbol": "SPCXc",
+  "decs": 8,
+  "usdcdec": 6,
+  "met": "0x1dDfeC5058180C207F55BB77D95AcDd0d8227868",
+  "quotes": [
+    {
+      "spcxc": 1,
+      "usdc": "144.545546",
+      "rawResult": [
+        "144545546",
+        "65893632020877696475910674198",
+        1
+      ]
+    },
+    {
+      "spcxc": 5,
+      "usdc": "722.720652",
+      "rawResult": [
+        "722720652",
+        "65894277406363821058605792584",
+        1
+      ]
+    },
+    {
+      "spcxc": 20,
+      "usdc": "2890.776434",
+      "rawResult": [
+        "2890776434",
+        "65896697601936788243712486531",
+        1
+      ]
+    },
+    {
+      "spcxc": 80,
+      "usdc": "11561.40727",
+      "rawResult": [
+        "11561407270",
+        "65906378384228656984139262318",
+        1
+      ]
+    }
+  ],
+  "testchain": 84532,
+  "eas": "0x4200000000000000000000000000000000000021",
+  "version": "1.4.1-beta.3",
+  "before": "0",
+  "simulation": "1797096420",
+  "after": "0",
+  "scope": "Historical read-only RPC estimates and independent Sepolia eth_call only. No signatures or transactions."
+}
