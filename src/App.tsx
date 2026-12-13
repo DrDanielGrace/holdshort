@@ -166,6 +166,7 @@ function useTestWallet() {
   const [wallet, setWallet] = useState<string | null>(null);
   const [connecting, setConnecting] = useState(false);
   const [walletError, setWalletError] = useState<string | null>(null);
+  const [nonUsAttested, setNonUsAttested] = useState(false);
   const pending = useRef(false);
   const disconnect = useCallback(() => {
     setWallet(null);
@@ -193,6 +194,10 @@ function useTestWallet() {
   }, [wallet, disconnect]);
   async function connect() {
     if (pending.current || wallet) return;
+    if (!nonUsAttested) {
+      setWalletError("Confirm you are not a U.S. person before connecting a test wallet.");
+      return;
+    }
     pending.current = true;
     setConnecting(true);
     setWalletError(null);
@@ -210,7 +215,7 @@ function useTestWallet() {
       setConnecting(false);
     }
   }
-  return {wallet, connect, disconnect, connecting, walletError};
+  return {wallet, connect, disconnect, connecting, walletError, nonUsAttested, setNonUsAttested};
 }
 type WalletState = ReturnType<typeof useTestWallet>;
 
@@ -263,6 +268,9 @@ export default function App() {
           }}>{account.wallet ? account.wallet.slice(0,6) + "…" + account.wallet.slice(-4) : account.connecting ? "Connecting…" : "Connect wallet ↗"}</button>
         </div>
       </header>
+      <div className="jurisdictionBar" role="note">
+        <strong>NOT OFFERED TO US PERSONS</strong> · Research &amp; simulation only — no real-money trading.
+      </div>
       {!online ? <div className="offlineBanner" role="status">You appear offline. Cached text remains visible; live market, weather and practice checks need reconnection.</div> : null}
       {tab === "desk" ? <Desk goPractice={() => setTab("practice")} wallet={account.wallet} /> : tab === "practice" ? <MarketPractice account={account} goActivity={() => setTab("activity")} /> : <Activity />}
       <nav className="mobileNav" aria-label="Primary mobile">
@@ -271,7 +279,7 @@ export default function App() {
         <button className={tab === "activity" ? "active" : ""} onClick={() => setTab("activity")}><span className="navIco"><IconPulse /></span>Activity</button>
       </nav>
       <footer className="footer">
-        <div>Real observations and read-only Base estimates. Practice uses virtual money or separately approved Base Sepolia test USDC only. No real-money order, token creation or mainnet write.</div>
+        <div>Not available to U.S. persons. Real observations and read-only Base estimates; practice uses virtual money or separately approved Base Sepolia test USDC only. No real-money order, token creation or mainnet write.</div>
         <div className="mono">
           Base Mainnet 8453 read-only · EAS timestamp simulation only · research is not financial advice ·{" "}
           <a href="https://github.com/DrDanielGrace/holdshort" target="_blank" rel="noreferrer">GitHub</a> ·{" "}
@@ -1014,7 +1022,7 @@ function MarketPractice({ account, goActivity }: { account: WalletState; goActiv
 }
 
 function TestnetPracticePanel({account}: {account: WalletState}) {
-  const {wallet, connect, connecting, walletError, disconnect} = account;
+  const {wallet, connect, connecting, walletError, disconnect, nonUsAttested, setNonUsAttested} = account;
   const [status, setStatus] = useState<any>(null);
   const [signed, setSigned] = useState<any>(null);
   const [operation, setOperation] = useState<TestnetOperation | null>(null);
@@ -1145,7 +1153,13 @@ function TestnetPracticePanel({account}: {account: WalletState}) {
       <h2>Base Sepolia · Test USDC</h2>
       <p className="support">This optional test uses Circle test USDC on Base Sepolia. The server signs only a reference price. Your wallet signs every transaction. Nothing here is a share, token claim or real-money order.</p>
       {walletError && <p role="status" className="noticeLine">{walletError}</p>}
-      {!wallet ? <button className="btnPrimary" disabled={connecting} onClick={connect}>{connecting ? "Connecting…" : "Connect test wallet"}</button> : <>
+      {!wallet ? <>
+        <label className="attestCheck">
+          <input type="checkbox" checked={nonUsAttested} onChange={(e) => setNonUsAttested(e.target.checked)} />
+          <span>I confirm I am not a U.S. person and am not located in the U.S.</span>
+        </label>
+        <button className="btnPrimary" disabled={connecting || !nonUsAttested} onClick={connect}>{connecting ? "Connecting…" : "Connect test wallet"}</button>
+      </> : <>
         <div className="factRows">
           <div className="factRow"><span className="k">Wallet</span><span className="v mono">{wallet.slice(0, 8)}…{wallet.slice(-6)}</span></div>
           <div className="actionRow"><button className="btnSmall" onClick={() => void loadStatus()}>Refresh balances</button><button className="btnSmall" onClick={disconnect}>Disconnect</button></div>
