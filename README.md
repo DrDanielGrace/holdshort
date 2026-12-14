@@ -4,7 +4,7 @@
 
 Hold Short is a Creative Grace research and paper-trading project for tokenized stocks on Base. It brings launch revisions and airport conditions together with market quotes for the quantity a visitor chooses. Paper trading means trying a decision with virtual money.
 
-> **Public release · 14 December 2026, specialist aerospace UI revision.** The current build has passed the active regression suite, release smoke checks, a real browser practice journey, responsive screenshots and secret scanning. Evidence is in `evidence/` and `docs/screenshots/final/`. The live product is at <https://hs.creativegrace.tech/> and public technical documentation is at <https://hs.creativegrace.tech/docs>. Hackathon submission remains Daniel's separate step.
+> **Public release.** Documentation updated 14 December 2026. The current build has passed the active regression suite, release smoke checks, a real browser practice journey, responsive screenshots and secret scanning. Evidence is in `evidence/` and `docs/screenshots/final/`. The live product is at <https://hs.creativegrace.tech/> and public technical documentation is at <https://hs.creativegrace.tech/docs>.
 
 ## A decision you can test
 
